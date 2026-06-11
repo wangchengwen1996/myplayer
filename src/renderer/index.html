@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>本地视频播放器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" id="appShell">
+      <section class="player-pane">
+        <div class="topbar">
+          <button class="icon-button" id="openFolderButton" title="选择文件夹" type="button">
+            <span>打开文件夹</span>
+          </button>
+          <button class="icon-button" id="toggleSidebarButton" title="隐藏或显示列表" type="button">
+            <span id="toggleSidebarText">隐藏列表</span>
+          </button>
+          <div class="now-playing" id="nowPlaying">请选择一个包含视频的文件夹</div>
+        </div>
+
+        <div class="video-stage">
+          <video id="videoPlayer" controls preload="metadata"></video>
+          <div class="empty-state" id="emptyState">
+            <h1>本地视频播放器</h1>
+            <p>选择一个文件夹后，右侧会按目录展示视频。点击任意视频开始播放。</p>
+          </div>
+        </div>
+
+        <div class="controlbar">
+          <button id="prevButton" type="button">上一集</button>
+          <button id="rewindButton" type="button">快退 10s</button>
+          <button id="playPauseButton" type="button">播放</button>
+          <button id="forwardButton" type="button">快进 10s</button>
+          <button id="nextButton" type="button">下一集</button>
+          <label class="rate-control">
+            <span>倍速</span>
+            <select id="rateSelect">
+              <option value="0.5">0.5x</option>
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+              <option value="3">3x</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <aside class="library-pane" id="libraryPane">
+        <div class="library-header">
+          <div>
+            <strong>视频列表</strong>
+            <span id="libraryMeta">未加载</span>
+          </div>
+        </div>
+        <div class="tree" id="treeRoot"></div>
+      </aside>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
